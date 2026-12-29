@@ -18,7 +18,9 @@ RSpec.describe "Core features" do
       it "displays a user’s profile" do
         visit("/u/#{user.username}/summary")
         expect(page).to have_content(user.name)
-        expect(page).to have_content("Message")
+        expect(page).to have_css(
+          ".compose-pm[aria-label='#{I18n.t("js.user.private_message_user", username: user.username)}']",
+        )
       end
 
       it "displays the user’s own profile" do
